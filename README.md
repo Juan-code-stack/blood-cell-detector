@@ -9,6 +9,16 @@ This repository ships two artifacts:
 
 The checkpoint loads directly with `YOLO("blood_detector_model.pt")` — see [Usage](#usage) below.
 
+## 🚀 Live Demo
+
+An interactive web application is available on **Streamlit Cloud**:
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/nicoaira/blood-cells-detector-project/main/app.py)
+
+Upload your own blood smear images, adjust detection thresholds, and explore results — no installation required.
+
+> **Note:** Update the badge URL above with the actual Streamlit Cloud link after deployment.
+
 ## Classes (7)
 
 The model predicts axis-aligned bounding boxes for the following classes:
@@ -136,6 +146,21 @@ The checkpoint is a standard `torch.save` pickle produced by Ultralytics. Loadin
 - requires the `ultralytics` package (the exact version used to train and re-pack the checkpoint is recorded in `blood_detector_metadata.json` under `ultralytics_version_trained` — at the time of release this was `8.4.41`);
 - executes Python code on load — only load checkpoints from sources you trust;
 - contains the full `nn.Module`, class names, training args, and stride info, so no external config file is needed for inference. The optimizer / EMA state has been stripped (it is irrelevant for inference); training cannot be resumed from this checkpoint, only fine-tuned.
+
+## Streamlit Deployment
+
+A web interface has been added to easily deploy and run inference on this model.
+
+To run the Streamlit app locally:
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+To deploy on [Streamlit Community Cloud](https://streamlit.io/cloud):
+1. Push this repository to GitHub.
+2. Log in to Streamlit Community Cloud and click "New app".
+3. Select your GitHub repository, set the main file path to `app.py`, and click "Deploy".
 
 ## License
 
